@@ -1,0 +1,223 @@
+{
+ "t": 1798736575268,
+ "docs": {
+  "expenses/mya6ph3vdm3qh": {
+   "by": "p01",
+   "cents": 59893,
+   "desc": "Compra geral inicial",
+   "mode": "types",
+   "t": 1798638137563,
+   "types": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "expenses/mybs91i51b69g": {
+   "by": "p04",
+   "cents": 25729,
+   "desc": "Geral",
+   "mode": "types",
+   "t": 1798734788573,
+   "types": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "expenses/mybscig7bphy4": {
+   "by": "p04",
+   "cents": 14436,
+   "desc": "Churrasco dia 30",
+   "key": "2026-12-30|2",
+   "mode": "meal",
+   "t": 1798734950503
+  },
+  "expenses/mybsdap2llmil": {
+   "by": "p04",
+   "cents": 54725,
+   "desc": "Gasto",
+   "mode": "types",
+   "t": 1798734987110,
+   "types": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "expenses/mybsdsi6i7zxj": {
+   "by": "p01",
+   "cents": 54725,
+   "desc": "Gasto",
+   "mode": "types",
+   "t": 1798735010190,
+   "types": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "expenses/mybshnkz85u1q": {
+   "by": "p01",
+   "cents": 41832,
+   "desc": "Heiniken",
+   "mode": "people",
+   "t": 1798735190435,
+   "who": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p14"
+   ]
+  },
+  "people/p01": {
+   "a": "",
+   "ex": {},
+   "n": 0,
+   "name": "Garrote",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p02": {
+   "a": "2026-12-29|2",
+   "ex": {},
+   "n": 1,
+   "name": "Gafanhoto",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p03": {
+   "a": "2026-12-30|3",
+   "ex": {},
+   "n": 2,
+   "name": "Hora",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p04": {
+   "a": "2026-12-29|2",
+   "ex": {},
+   "n": 3,
+   "name": "Sauva",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p05": {
+   "a": "2026-12-29|2",
+   "ex": {},
+   "n": 4,
+   "name": "Mayara",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p06": {
+   "a": "2026-12-30|3",
+   "ex": {},
+   "n": 5,
+   "name": "Abutre",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p07": {
+   "a": "2026-12-30|3",
+   "ex": {},
+   "n": 6,
+   "name": "Nicole",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p08": {
+   "a": "",
+   "ex": {},
+   "n": 7,
+   "name": "Pinscher",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p09": {
+   "a": "",
+   "ex": {},
+   "n": 8,
+   "name": "Barata",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p10": {
+   "a": "",
+   "ex": {},
+   "n": 9,
+   "name": "Formiga",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p11": {
+   "a": "",
+   "ex": {},
+   "n": 10,
+   "name": "Rola",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p12": {
+   "a": "2026-12-30|3",
+   "ex": {},
+   "n": 11,
+   "name": "Ramon",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p13": {
+   "a": "2026-12-30|3",
+   "ex": {},
+   "n": 12,
+   "name": "Namorada Ramon",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "people/p14": {
+   "a": "",
+   "ex": {},
+   "n": 13,
+   "name": "Pug",
+   "pix": "",
+   "w": 1,
+   "z": ""
+  },
+  "trip/main": {
+   "end": "2027-01-03",
+   "meals": {
+    "2026-12-28|0": false,
+    "2026-12-28|1": false,
+    "2026-12-29|2": true,
+    "2026-12-29|3": false,
+    "2026-12-30|2": true,
+    "2026-12-30|3": false
+   },
+   "name": "Reileão em Roma",
+   "start": "2026-12-28"
+  }
+ }
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#b9281b">
+<meta name="description" content="Divide os gastos de comida da viagem só entre quem estava em cada refeição.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b9281b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f5b82e'/%3E%3Cpath d='M16 7v18' stroke='%23b9281b' stroke-width='2'/%3E%3C/svg%3E">
+<title>Racha da viagem</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1210);--ink:light-dark(#2a1512,#f8ebe4);--mut:light-dark(#75584f,#c0a297);--line:light-dark(#ecdcd4,#432c26);--red:light-dark(#b9281b,#8f2117);--redt:light-dark(#b9281b,#ff8f7d);--soft:light-dark(#fbf0e9,#2b1b17);--must:#f5b82e;--ok:light-dark(#1c6b45,#79d2a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+header,main,nav,.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--red);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px}
+header>div,main>*{max-width:760px;margin-inline:auto}
+h1{font-size:32px;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:21px;margin:26px 0 8px;line-height:1.2}h3{font-size:17px;margin:20px 0 4px}
+header p{margin:6px 0 0}.top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.big{display:flex;gap:16px 22px;flex-wrap:wrap;margin-top:18px}.big b{display:block;font-size:27px;line-height:1.1;color:#ffd16b;font-variant-numeric:tabular-nums}
+main{padding-block:4px calc(110px + env(safe-area-inset-bottom,0px))}
+p{margin:6px 0}.mut{color:var(--mut)}small{font-size:14px}
+button,.btn{font:inherit;font-weight:500;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pri{background:var(--must);color:#2a1512;font-weight:700}.ghost{background:#0003;color:#fff}
+:focus-visible{outline:3px solid var(--must);outline-offset:2px}button:disabled{opacity:.55}
+.row{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;text-align:start;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:11px 0;font-weight:400;min-height:56px}
+.row>span:first-child{flex:1;overflow-wrap:anywhere}.row small{display:block;color:var(--mut)}.row b{font-weight:700;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:end}.neg{color:var(--redt)}.pos{color:var(--ok)}
+.meals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.meals button{flex-direction:column;padding:8px 2px;font-size:13px;min-height:68px}.meals b{font-size:24px;line-height:1.1}
+.meals .off{background:none;border:1px dashed var(--mut);color:var(--mut);font-weight:400}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-block:6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav>div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+nav button{background:none;padding:4px;font-size:14px}nav [aria-current=page]{background:var(--red);color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.acts>*{flex:1 1 140px}
+label,.lab{display:block;font-weight:500;margin:14px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--mut);border-radius:10px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:92dvh;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#2a1512a6}dialog .in{padding-block:18px calc(20px + env(safe-area-inset-bottom,0px))}dialog h2{margin:0}
+.info{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:14px}.err{color:var(--redt);font-weight:500}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:500px;margin:auto;background:#2a1512;color:#fff;border:1px solid #75584f;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:9;min-height:52px}#toast button{background:none;color:#ffd16b}
+</style>
+</head><body>
+<header id="head"><div><h1>Racha da viagem</h1><p>Cada um paga só o que comeu.</p></div></header>
+<main id="app"><p class="mut" style="padding-block:24px">Abrindo os dados da viagem…</p></main>
+<nav id="nav" hidden><div></div></nav>
+<dialog id="dlg" aria-label="Detalhes"><div class="in" id="sheet"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),M=['Café da manhã','Almoço','Churrasco','Janta'],MS=['Café','Almoço','Churrasco','Janta'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const loc=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const dl=s=>loc(s).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
+const span=(a,b)=>{const r=[],d=loc(a);while(iso(d)<=b&&r.length<40){r.push(iso(d));d.setDate(d.getDate()+1)}return r};
+const kl=k=>{const[d,i]=k.split('|');return MS[i]+', '+dl(d)};
+let trip,P=[],E=[],Y=[],tab='acerto',tt;
+
+/* cálculo */
+const days=()=>span(trip.start,trip.end);
+const slots=()=>days().flatMap(d=>M.map((_,i)=>d+'|'+i));
+const on=k=>trip.meals?.[k]??!k.endsWith('|2');
+const base=(p,k)=>{const s=slots(),a=s.includes(p.a)?p.a:'',z=s.includes(p.z)?p.z:'';return(!a||k>=a)&&(!z||k<=z)};
+const there=(p,k)=>p.ex?.[k]??base(p,k);
+const at=k=>P.filter(p=>there(p,k));
+const wt=p=>p.w??1;
+function weights(e){const w={};
+  if(e.mode==='people')for(const p of P){if(e.who?.includes(p.id))w[p.id]=1}
+  else{const ks=e.mode==='meal'?[e.key]:slots().filter(k=>on(k)&&e.types?.includes(+k.split('|')[1]));
+    for(const k of ks)for(const p of at(k))if(wt(p))w[p.id]=(w[p.id]||0)+wt(p)}
+  return w}
+function shares(e){const w=weights(e),ids=Object.keys(w),t=ids.reduce((s,i)=>s+w[i],0);if(!t)return null;
+  const r=ids.map(i=>{const x=e.cents*w[i]/t;return{i,c:Math.floor(x+1e-9),f:x-Math.floor(x+1e-9)}});
+  let left=e.cents-r.reduce((s,x)=>s+x.c,0);r.sort((a,b)=>b.f-a.f||(a.i<b.i?-1:1));for(const x of r)if(left-->0)x.c++;
+  return Object.fromEntries(r.map(x=>[x.i,x.c]))}
+function calc(){const b=Object.fromEntries(P.map(p=>[p.id,{paid:0,owe:0,bal:0,items:[]}]));let total=0;const bad=[];
+  for(const e of E){const s=shares(e);if(!s||!b[e.by]){bad.push(e);continue}total+=e.cents;b[e.by].paid+=e.cents;b[e.by].bal+=e.cents;
+    for(const i in s){b[i].owe+=s[i];b[i].bal-=s[i];b[i].items.push([e,s[i]])}}
+  for(const y of Y)if(b[y.from]&&b[y.to]){b[y.from].bal+=y.cents;b[y.to].bal-=y.cents}
+  const c=[],d=[];for(const i in b){if(b[i].bal>0)c.push([i,b[i].bal]);if(b[i].bal<0)d.push([i,-b[i].bal])}
+  const pays=[];while(c.length&&d.length){c.sort((x,y)=>y[1]-x[1]);d.sort((x,y)=>y[1]-x[1]);const v=Math.min(c[0][1],d[0][1]);pays.push({from:d[0][0],to:c[0][0],cents:v});c[0][1]-=v;d[0][1]-=v;if(!c[0][1])c.shift();if(!d[0][1])d.shift()}
+  return{b,total,bad,pays}}
+const nm=i=>P.find(p=>p.id===i)?.name||'?';
+const scope=e=>e.mode==='meal'?kl(e.key):e.mode==='people'?'Pessoas escolhidas':'Compra geral: '+(e.types||[]).map(i=>MS[i]).join(', ');
+
+function toast(m,undo){clearTimeout(tt);const t=$('#toast');t.hidden=false;t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{undo();t.hidden=true};t.append(b)}tt=setTimeout(()=>t.hidden=true,6000)}
+
+/* telas */
+function render(){
+  const c=calc(),ate=slots().filter(on).reduce((s,k)=>s+at(k).length,0);
+  $('#head').innerHTML=`<div><div class="top"><div><h1>${esc(trip.name)}</h1><p>${dl(trip.start)} a ${dl(trip.end)}</p></div></div>
+<div class="big"><div><b>${R(c.total)}</b>gasto até agora</div><div><b>${P.length}</b>pessoas</div><div><b>${ate}</b>pratos</div></div><p><small>Atualizado em ${new Date(stamp).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}. Só para consulta.</small></p></div>`;
+  $('#nav').hidden=false;$('#nav>div').innerHTML=[['acerto','Acerto'],['ref','Refeições'],['gastos','Gastos'],['gente','Pessoas']].map(([k,l])=>`<button data-a="tab" data-v="${k}" ${tab===k?'aria-current="page"':''}>${l}</button>`).join('');
+  const warn=c.bad.length?`<p class="info err">${c.bad.length} gasto(s) fora da conta porque ninguém está marcado neles. Veja em Gastos.</p>`:'';
+  $('#app').innerHTML={
+  acerto:()=>warn+(E.length?`<h2>Quem paga quem</h2>${c.pays.map(y=>`<div class="row"><span><b style="white-space:normal">${esc(nm(y.from))}</b> paga <b style="white-space:normal">${esc(nm(y.to))}</b>${P.find(p=>p.id===y.to)?.pix?`<small>Pix: ${esc(P.find(p=>p.id===y.to).pix)}</small>`:''}</span><b class="num">${R(y.cents)}</b></div>`).join('')||'<p>Tudo quitado.</p>'}
+<h2>Saldo de cada um</h2>${P.map(p=>{const v=c.b[p.id];return`<button class="row" data-a="stmt" data-v="${p.id}"><span>${esc(p.name)}<small>Comeu ${R(v.owe)}, pagou ${R(v.paid)}</small></span>${bal(v.bal)}</button>`}).join('')}`
+:'<h2>Nenhum gasto ainda</h2>'),
+  ref:()=>`<h2>Quantos comem em cada refeição</h2><p class="mut">Toque para ver quem vai.</p>${days().map(d=>`<h3>${dl(d)}</h3><div class="meals">${MS.map((m,i)=>{const k=d+'|'+i;return on(k)?`<button data-a="meal" data-v="${k}"><b>${at(k).length}</b>${m}</button>`:`<button class="off" data-a="meal" data-v="${k}"><b>–</b>${m}</button>`}).join('')}</div>`).join('')}`,
+  gastos:()=>warn+`<h2>Gastos</h2>${[...E].sort((a,b)=>b.t-a.t).map(e=>{const s=shares(e);return`<button class="row" data-a="exp" data-v="${e.id}"><span>${esc(e.desc)}<small>${esc(scope(e))}. ${esc(nm(e.by))} pagou, ${s?'entre '+Object.keys(s).length:'<span class="err">ninguém marcado</span>'}</small></span><b class="num">${R(e.cents)}</b></button>`}).join('')||'<p class="mut">Nada lançado.</p>'}
+${Y.length?`<h2>Pagamentos feitos</h2>${[...Y].sort((a,b)=>b.t-a.t).map(y=>`<div class="row"><span>${esc(nm(y.from))} pagou ${esc(nm(y.to))}</span><b class="num">${R(y.cents)}</b></div>`).join('')}`:''}`,
+  gente:()=>`<h2>${P.length} pessoas</h2><p class="mut">Toque para ver a conta de cada um.</p>${P.map(p=>`<button class="row" data-a="stmt" data-v="${p.id}"><span>${esc(p.name)}<small>${slots().includes(p.a)?'Chega: '+kl(p.a):'Desde o começo'} · ${slots().includes(p.z)?'Sai após: '+kl(p.z):'Até o fim'}</small></span><span class="mut">${wt(p)===1?'':wt(p)?'Meia':'Não paga'}</span></button>`).join('')}`
+  }[tab]()}
+const bal=v=>`<span class="num ${v<0?'neg':v>0?'pos':''}"><b>${R(Math.abs(v))}</b><small>${v<0?'deve':v>0?'recebe':'zerado'}</small></span>`;
+const open=h=>{$('#sheet').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0},close=()=>$('#dlg').close();
+const X='<button type="button" data-a="close">Fechar</button>',hd=t=>`<div class="top"><h2>${t}</h2>${X}</div>`;
+
+function mealSheet(k){open(hd(M[k.split('|')[1]]+', '+dl(k.split('|')[0]))+(on(k)?`<p>${at(k).length} pessoas nesta refeição.</p>${P.map(p=>`<div class="row"><span>${esc(p.name)}</span><span class="${there(p,k)?'pos':'mut'}">${there(p,k)?'Vai comer':'Não está'}</span></div>`).join('')}`:'<p>Esta refeição não está nos planos.</p>'))}
+function expSheet(e){const s=shares(e);open(hd(esc(e.desc))+`<p>${esc(scope(e))}</p><div class="row"><span>${esc(nm(e.by))} pagou</span><b class="num">${R(e.cents)}</b></div><h3>Parte de cada um</h3>${s?P.filter(p=>p.id in s).map(p=>`<div class="row"><span>${esc(p.name)}</span><b class="num">${R(s[p.id])}</b></div>`).join(''):'<p>Ninguém marcado.</p>'}`)}
+
+const act={
+ tab:d=>{tab=d.v;render();scrollTo(0,0)},close,
+ meal:d=>mealSheet(d.v),
+ exp:d=>expSheet(E.find(e=>e.id===d.v)),
+ stmt:d=>{const p=P.find(p=>p.id===d.v),v=calc().b[p.id];open(hd(esc(p.name))+`<div class="row"><span>Saldo</span>${bal(v.bal)}</div><h3>O que comeu</h3>${v.items.map(([e,c])=>`<div class="row"><span>${esc(e.desc)}<small>${esc(scope(e))}</small></span><b class="num">${R(c)}</b></div>`).join('')||'<p class="mut">Nada ainda.</p>'}<div class="row"><span>Total da parte dele(a)</span><b class="num">${R(v.owe)}</b></div><div class="row"><span>Pagou em gastos</span><b class="num">${R(v.paid)}</b></div>`)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b.dataset);else if(e.target===$('#dlg'))close()});
+const fail=m=>{$('#app').innerHTML=`<h2>Não deu para abrir os dados</h2><p>${m}</p>`;$('#nav').hidden=true};
+/* só leitura: dados do link (#v=) ou do arquivo publicado */
+const okId=x=>typeof x==='string'&&/^[a-z0-9]{1,30}$/.test(x),okKey=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d\|[0-3]$/.test(x),okDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x);
+const okCents=x=>Number.isSafeInteger(x)&&x>0,txt=(x,n)=>String(x??'').slice(0,n),boolMap=m=>Object.fromEntries(Object.entries(m&&typeof m==='object'?m:{}).filter(([k,v])=>okKey(k)&&typeof v==='boolean'));
+function clean(path,d){const[c,id]=path.split('/');if(!okId(id))return;
+  if(c==='trip')return id==='main'&&okDate(d.start)&&okDate(d.end)&&d.end>=d.start&&span(d.start,d.end).length<=31?{name:txt(d.name,60),start:d.start,end:d.end,meals:boolMap(d.meals)}:undefined;
+  if(c==='people')return{name:txt(d.name,40),n:+d.n||0,a:okKey(d.a)?d.a:'',z:okKey(d.z)?d.z:'',w:[0,.5,1].includes(d.w)?d.w:1,ex:boolMap(d.ex),pix:txt(d.pix,80)};
+  if(c==='payments')return okId(d.from)&&okId(d.to)&&okCents(d.cents)?{from:d.from,to:d.to,cents:d.cents,t:+d.t||0}:undefined;
+  if(c==='expenses'){if(!okCents(d.cents)||!okId(d.by))return;const o={cents:d.cents,by:d.by,mode:d.mode,t:+d.t||0,desc:txt(d.desc,80)};
+    if(d.mode==='meal'&&okKey(d.key))o.key=d.key;else if(d.mode==='types'&&Array.isArray(d.types))o.types=[0,1,2,3].filter(i=>d.types.includes(i));else if(d.mode==='people'&&Array.isArray(d.who))o.who=[...new Set(d.who.filter(okId))];else return;return o}}
+
+let stamp=0;
+const unpack=async h=>{let b=Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));if(h[0]==='z')b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(b))};
+function use(x){const g={people:[],expenses:[],payments:[]};let t=null;for(const[k,v]of Object.entries(x.docs)){if(!v||typeof v!=='object')continue;const d=clean(k,v),[c,id]=k.split('/');if(!d)continue;if(c==='trip')t=d;else g[c]?.push({id,...d})}
+  if(!t)throw 0;trip=t;P=g.people.sort((a,b)=>a.n-b.n);E=g.expenses;Y=g.payments;stamp=+x.t||0;render()}
+async function start(){let f;try{const r=await fetch('dados.json',{cache:'no-cache'});if(r.ok)f=await r.json()}catch{}
+  const m=location.hash.match(/^#v=([\w-]+)$/);let l;if(m)try{l=await unpack(m[1])}catch{}
+  const c=[l,f].filter(x=>x?.docs).sort((a,b)=>(+b.t||0)-(+a.t||0));
+  try{use(c[0])}catch{fail('Confira a internet e abra o link de novo.')}
+  if(m&&!l)toast('O link veio incompleto. Mostrando a última versão publicada.')}
+addEventListener('hashchange',start);start();
+}
+</script>
+</body></html>
